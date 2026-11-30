@@ -260,3 +260,18 @@ GROUP BY
 HAVING COUNT(*) >= 20
 ORDER BY [Year] ASC, MonthNumber ASC;
 GO
+
+-- Task 15
+SELECT
+    c.Code AS Code,
+    c.Title AS Course,
+    CAST(c.Price AS DECIMAL(12, 2)) AS Price
+FROM academic.Courses AS c
+WHERE c.IsActive = 1
+  AND c.Price > (
+      SELECT AVG(c2.Price)
+      FROM academic.Courses AS c2
+      WHERE c2.IsActive = 1
+  )
+ORDER BY c.Price DESC, c.Code ASC;
+GO
