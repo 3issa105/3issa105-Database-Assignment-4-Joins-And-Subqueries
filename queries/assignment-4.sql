@@ -14,3 +14,15 @@ INNER JOIN academic.Departments AS d
 WHERE c.IsActive = 1
 ORDER BY c.Price DESC, c.Code ASC;
 GO
+
+-- Task 02
+SELECT
+    d.Code AS DeptCode,
+    d.Name AS Department,
+    c.Code AS CourseCode,
+    COALESCE(c.Title, N'No Courses Available') AS Course
+FROM academic.Departments AS d
+LEFT JOIN academic.Courses AS c
+    ON c.DepartmentId = d.Id
+ORDER BY d.Name ASC, Course ASC;
+GO
