@@ -26,3 +26,18 @@ LEFT JOIN academic.Courses AS c
     ON c.DepartmentId = d.Id
 ORDER BY d.Name ASC, Course ASC;
 GO
+
+-- Task 03
+SELECT
+    sp.StudentNumber AS StudentNo,
+    CONCAT(u.FirstName, N' ', u.LastName) AS FullName,
+    u.Email AS Email,
+    COALESCE(NULLIF(LTRIM(RTRIM(u.PhoneNumber)), N''), N'Not Provided') AS Phone,
+    sp.AdmissionDate AS Admitted,
+    DATEDIFF(DAY, sp.AdmissionDate, CAST(SYSUTCDATETIME() AS DATE)) AS DaysSinceAdmission,
+    sp.CurrentGpa AS GPA
+FROM [identity].StudentProfiles AS sp
+INNER JOIN [identity].Users AS u
+    ON u.Id = sp.UserId
+ORDER BY sp.AdmissionDate DESC, sp.StudentNumber ASC;
+GO
