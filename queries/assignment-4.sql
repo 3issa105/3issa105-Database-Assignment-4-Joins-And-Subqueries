@@ -356,3 +356,36 @@ INNER JOIN academic.Departments AS d
 GROUP BY d.Id, d.Name
 ORDER BY DepartmentAverage DESC, Department ASC;
 GO
+
+-- Task 20
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+GO
+
+-- Developer A
+SELECT DISTINCT
+    s.Id,
+    s.StudentNumber
+FROM [identity].StudentProfiles AS s
+INNER JOIN delivery.Enrollments AS e
+    ON e.StudentId = s.Id
+ORDER BY s.StudentNumber, s.Id;
+GO
+
+-- Developer B
+SELECT
+    s.Id,
+    s.StudentNumber
+FROM [identity].StudentProfiles AS s
+WHERE EXISTS
+(
+    SELECT 1
+    FROM delivery.Enrollments AS e
+    WHERE e.StudentId = s.Id
+)
+ORDER BY s.StudentNumber, s.Id;
+GO
+
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO
