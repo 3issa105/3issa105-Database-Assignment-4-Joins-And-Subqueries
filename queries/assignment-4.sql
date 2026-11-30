@@ -55,3 +55,19 @@ WHERE c.IsActive = 1
   AND m.Id IS NULL
 ORDER BY c.CreditHours DESC, c.Title ASC;
 GO
+
+-- Task 05
+SELECT
+    sp.StudentNumber AS StudentNo,
+    i.InvoiceNumber AS Invoice,
+    CAST(i.TotalAmount AS DECIMAL(12, 2)) AS Total,
+    CAST(i.PaidAmount AS DECIMAL(12, 2)) AS Paid,
+    CAST(i.TotalAmount - i.PaidAmount AS DECIMAL(12, 2)) AS Remaining,
+    i.DueAtUtc AS DueUtc,
+    DATEDIFF(DAY, SYSUTCDATETIME(), i.DueAtUtc) AS DaysUntilDue
+FROM finance.Invoices AS i
+INNER JOIN [identity].StudentProfiles AS sp
+    ON sp.Id = i.StudentId
+WHERE i.PaidAmount < i.TotalAmount
+ORDER BY Remaining DESC, i.InvoiceNumber ASC;
+GO
